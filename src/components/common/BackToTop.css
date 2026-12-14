@@ -1,0 +1,33 @@
+.back-to-top {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--z-header);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--color-heading);
+  background: var(--color-surface-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.back-to-top__ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.back-to-top__track,
+.back-to-top__progress {
+  fill: none;
+  stroke-width: 3;
+}
+
+.back-to-top__track { stroke: var(--color-border); }
+.back-to-top__progress { stroke: var(--color-primary); stroke-linecap: round; }
+
+@media (max-width: 767px) {
+  .back-to-top { right: var(--space-4); bottom: var(--space-4); width: 46px; height: 46px; }
+}

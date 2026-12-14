@@ -1,0 +1,57 @@
+/* In / Lưu PDF trang Hồ sơ: ẩn mọi thứ không cần thiết, chữ đen nền trắng. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root,
+  [data-theme] {
+    --color-bg: #fff;
+    --color-text: #111;
+    --color-heading: #000;
+    --color-text-muted: #444;
+    --color-surface: #fff;
+    --color-border: #ccc;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111;
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .site-footer,
+  .back-to-top,
+  .scroll-progress,
+  .bg-decor,
+  .toast-region,
+  .no-print {
+    display: none !important;
+  }
+
+  .page {
+    padding: 0 !important;
+    min-height: auto;
+  }
+
+  .card {
+    backdrop-filter: none;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 9pt;
+    color: #555;
+  }
+}
+
+.print-only {
+  display: none;
+}

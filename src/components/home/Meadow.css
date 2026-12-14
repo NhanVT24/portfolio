@@ -1,0 +1,297 @@
+/* ==========================================================================
+   Banner "đồng cỏ 3D" — màu thay đổi theo theme qua biến CSS.
+   ========================================================================== */
+
+
+.meadow {
+  --sky-top: #0b1033;
+  --sky-mid: #26215c;
+  --sky-bottom: #2b6f73;
+  --hill-far: #1f4d4a;
+  --hill-near: #17403a;
+  --grass-dark: #0f3b2c;
+  --grass: #1b6b45;
+  --grass-light: #2f9e5f;
+  --orb: #fef3c7;
+  --orb-glow: rgba(254, 243, 199, 0.45);
+  --cloud: rgba(255, 255, 255, 0.07);
+  --text: #ffffff;
+  --sway: 5deg;
+
+  position: relative;
+  min-height: 460px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 100%);
+  box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transform-style: preserve-3d;
+  will-change: transform;
+  isolation: isolate;
+}
+
+[data-theme='light'] .meadow {
+  --sky-top: #6aa8ff;
+  --sky-mid: #9cc8ff;
+  --sky-bottom: #d8f0ff;
+  --hill-far: #8fd19e;
+  --hill-near: #6cbf7f;
+  --grass-dark: #2f8f4e;
+  --grass: #46b25f;
+  --grass-light: #7bd389;
+  --orb: #fff3b0;
+  --orb-glow: rgba(255, 214, 102, 0.6);
+  --cloud: rgba(255, 255, 255, 0.75);
+  --text: #0f2742;
+}
+
+/* Gió mạnh hơn khi rê chuột vào */
+.meadow:hover { --sway: 9deg; }
+
+/* ---------- Bầu trời ---------- */
+.meadow__sky {
+  position: absolute;
+  inset: -20px;
+  z-index: -3;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 32%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 26%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 85% 40%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 10%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 48%, #fff 50%, transparent 51%);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+[data-theme='light'] .meadow__sky { background-image: none; }
+
+@keyframes twinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.meadow__orb {
+  position: absolute;
+  top: 48px;
+  right: 12%;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, var(--orb) 60%);
+  box-shadow: 0 0 60px 20px var(--orb-glow), 0 0 140px 60px var(--orb-glow);
+}
+
+/* Vết lõm của mặt trăng (chỉ dark mode) */
+[data-theme='dark'] .meadow__orb::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(180, 160, 110, 0.25);
+  box-shadow: 22px 16px 0 -3px rgba(180, 160, 110, 0.2), 8px 30px 0 -4px rgba(180, 160, 110, 0.2);
+}
+
+.meadow__cloud {
+  position: absolute;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--cloud);
+  filter: blur(1px);
+  animation: drift 38s linear infinite;
+}
+
+.meadow__cloud::before,
+.meadow__cloud::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.meadow__cloud::before { left: 18%; width: 46px; height: 46px; }
+.meadow__cloud::after { left: 48%; width: 34px; height: 34px; }
+.meadow__cloud--1 { top: 70px; left: -10%; width: 150px; }
+.meadow__cloud--2 { top: 130px; left: -30%; width: 110px; animation-duration: 52s; animation-delay: -20s; }
+
+@keyframes drift {
+  to { transform: translateX(140vw); }
+}
+
+/* Ánh sáng đi theo con trỏ */
+.meadow__glow {
+  position: absolute;
+  z-index: -2;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 65%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ---------- Đồi & cỏ ---------- */
+.meadow__hills {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  width: 100%;
+  height: 210px;
+}
+
+.meadow__hill--far { fill: var(--hill-far); }
+.meadow__hill--near { fill: var(--hill-near); }
+
+.meadow__grass {
+  position: absolute;
+  left: -4%;
+  bottom: -6px;
+  width: 108%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.meadow__grass--back { height: 140px; z-index: 0; opacity: 0.7; filter: blur(0.6px); }
+.meadow__grass--mid { height: 150px; z-index: 1; opacity: 0.9; }
+.meadow__grass--front { height: 175px; z-index: 3; bottom: -18px; }
+
+.blade {
+  fill: var(--grass);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+
+.blade--dark { fill: var(--grass-dark); }
+.blade--light { fill: var(--grass-light); }
+.meadow__grass--back .blade { fill: var(--grass-dark); }
+
+.flower {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+
+.flower__center { fill: #f59e0b; }
+.flower__stem { fill: none; stroke: var(--grass-light); stroke-width: 2.5; stroke-linecap: round; }
+
+@keyframes sway {
+  from { transform: rotate(calc(var(--sway) * -1)); }
+  to { transform: rotate(var(--sway)); }
+}
+
+/* ---------- Đom đóm ---------- */
+.meadow__fireflies {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.firefly {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 8px 3px rgba(254, 240, 138, 0.8), 0 0 20px 6px rgba(250, 204, 21, 0.35);
+  animation: firefly var(--dur) ease-in-out var(--delay) infinite;
+}
+
+[data-theme='light'] .firefly {
+  background: #fff;
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.9);
+  opacity: 0.8;
+}
+
+@keyframes firefly {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  50% { transform: translate(var(--dx), var(--dy)); opacity: 0.4; }
+  80% { opacity: 1; }
+}
+
+/* ---------- Nội dung ---------- */
+.meadow__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 640px;
+  padding: var(--space-7) var(--space-5) 150px;
+  text-align: center;
+  color: var(--text);
+  transform: translateZ(40px);
+}
+
+.meadow__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  font-size: var(--text-sm);
+}
+
+[data-theme='light'] .meadow__eyebrow { background: rgba(255, 255, 255, 0.55); border-color: rgba(255, 255, 255, 0.8); }
+
+.meadow__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+}
+
+.meadow__content h2 {
+  font-size: var(--text-3xl);
+  color: var(--text);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+
+.meadow__text { max-width: 520px; opacity: 0.88; }
+
+.meadow__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.meadow .meadow__btn {
+  background: #fff;
+  color: #312e81;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.45);
+}
+
+.meadow .meadow__btn-ghost {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+}
+
+.meadow .meadow__btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+@media (max-width: 767px) {
+  .meadow { min-height: 520px; }
+  .meadow__content { padding: var(--space-6) var(--space-4) 130px; }
+  .meadow__eyebrow { font-size: var(--text-xs); }
+  .meadow__orb { width: 52px; height: 52px; top: 24px; right: 8%; }
+  .meadow__grass--front { height: 130px; }
+  .meadow__grass--mid { height: 120px; }
+  .meadow__grass--back { height: 110px; }
+  .meadow__actions,
+  .meadow__actions .btn { width: 100%; }
+}

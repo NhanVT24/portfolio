@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Design tokens — spacing, typography, radius, shadow, màu theo theme.
+   Mọi component chỉ dùng biến ở đây để giữ hệ thống nhất quán.
+   ========================================================================== */
+:root {
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Typography — fluid type scale */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  --text-4xl: clamp(2.4rem, 1.6rem + 3.6vw, 4.25rem);
+  --leading-tight: 1.15;
+  --leading-normal: 1.65;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --container: 1160px;
+  --header-height: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 200ms;
+
+  /* Z-index */
+  --z-header: 50;
+  --z-overlay: 90;
+  --z-modal: 100;
+  --z-toast: 120;
+
+  /* Brand */
+  --color-primary: #6366f1;
+  --color-primary-strong: #4f46e5;
+  --color-accent: #06b6d4;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --gradient-brand: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+}
+
+/* ----- Dark theme (mặc định) ----- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0b0d17;
+  --color-bg-elevated: #111427;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-strong: #171a30;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+  --color-text: #e8eaf6;
+  --color-text-muted: #9aa0bd;
+  --color-heading: #ffffff;
+  --color-primary-soft: rgba(99, 102, 241, 0.16);
+  --color-focus: #a5b4fc;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --blob-opacity: 0.35;
+}
+
+/* ----- Light theme ----- */
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f7f8fc;
+  --color-bg-elevated: #ffffff;
+  --color-surface: rgba(15, 23, 42, 0.03);
+  --color-surface-strong: #ffffff;
+  --color-border: rgba(15, 23, 42, 0.09);
+  --color-border-strong: rgba(15, 23, 42, 0.18);
+  --color-text: #334155;
+  --color-text-muted: #64748b;
+  --color-heading: #0f172a;
+  --color-primary-soft: rgba(99, 102, 241, 0.1);
+  --color-focus: #4f46e5;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
+  --blob-opacity: 0.22;
+}
